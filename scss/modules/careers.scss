@@ -1,0 +1,326 @@
+// Hero Image
+.career-bnr {
+   .hero-slide {
+      background: url("https://images.unsplash.com/photo-1455849318743-b2233052fcff?q=80&w=1469&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+   }
+}
+
+.mySwiper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 0;
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+
+    .slide-content {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      background: #f7f7f9;
+      padding: 30px;
+    }
+
+    .slide-image {
+      flex: 1;
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+    }
+
+    .slide-text {
+      flex: 2;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+  }
+
+  /* Swiper arrows */
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: #b08d2e; // gold style like your screenshot
+    width: 40px;
+    height: 40px;
+    border: 2px solid #b08d2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &::after {
+      font-size: 16px;
+      font-weight: weight('bold');
+    }
+  }
+}
+
+// skillinfo
+.skillinfo {
+   .careerbox {
+    .right-info {
+      h3{
+        color: site-color('subprime');
+      }
+    }
+
+    img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    @include breakpoint($desktop) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 100px;
+
+      img{
+        height: 520px;
+      }
+
+      .right-info{
+        flex: 1;
+      }
+
+      .left-info {
+        flex: 1;
+      }
+    }
+   } // .careerbox
+} // skillinfo
+
+//hirebox
+.hirebox {
+   h3, h4, p {
+      color: site-color('day');
+   }
+
+   p{
+      padding:0;
+   }
+
+   .accordion-content{
+      background: site-color('primary');
+   }
+} //.hirebox 
+
+//pos list
+.pos-list{
+  .pos-container{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    
+    .pos-cat{
+
+      &-title{
+        letter-spacing: 5px;
+        font-weight: weight('bold');
+        text-transform: uppercase;
+        color: site-color('primary');
+
+        &::after {
+          content: "";
+          display: inline-block;
+          width: 1em; // adjust size
+          height: 1em;
+          margin-left: 0.5em;
+          background: url("../images/at_logo.svg") no-repeat center/contain;
+          position: relative;
+          top: -12px;
+        }
+      }
+    } //.pos-cat
+
+    .pos-content{
+       font-weight: weight('regular');
+
+       .flex{
+          justify-content: space-between;
+       }
+
+       h4 {
+          margin-bottom:0;
+       }
+
+       p {
+          margin-top:5px;
+          margin-bottom: 0;
+       }
+
+       .icon{
+          color: site-color('day');
+          width: 25px;
+          margin-top: 20px;
+       }
+
+    } //.pos-content
+
+    @include breakpoint($desktop) {
+      flex-direction: row;
+
+      .pos-cat{
+          width: 250px; /* fixed width */
+      }
+
+      .pos-content{
+          flex: 1; /* flexible, fills remaining space */
+      }
+
+    }
+  } //.pos-container
+
+  .pos-details{
+    margin: 20px auto;
+
+      &-title{
+        letter-spacing: 5px;
+        font-weight: weight('bold');
+        text-transform: uppercase;
+        color: site-color('day');
+
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 1em; // adjust size
+            height: 1em;
+            margin-left: 0.5em;
+            background: url("../images/at_logo.svg") no-repeat center/contain;
+            position: relative;
+            top: -12px;
+        }
+      }
+
+      @include breakpoint($desktop) {
+        margin: 50px auto;
+        width: 75%;
+      }
+
+      .details{
+
+        &-row{
+          display: flex;
+          gap: 15px;
+          margin-top: 30px;
+          justify-content: space-around;
+          flex-direction: column;
+          //align-items: flex-start;
+        }
+
+        &-group{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            div {
+              color: site-color('day');
+            }
+
+            p{
+              margin-bottom: 0;
+            }
+        }
+
+        @include breakpoint($desktop) {
+          &-group{
+            flex-direction: row;
+
+            div {
+              width: 250px;
+            }
+
+            p{
+              width: 100%;
+            }
+          }
+        }
+      } //.details
+
+
+      .qual{
+        border-top: 1px solid #fff;
+        padding:20px 0;
+        margin-top:30px;
+      }
+
+      .btn{
+          margin-top: 30px;
+          text-align: center;
+      }
+  } //.pos-details
+
+  h4 {
+    margin-bottom:0;
+  }
+
+  p {
+    margin-top:5px;
+  }
+} //.pos-list
+
+
+//Swiper
+.swiper.cultureSwiper{
+  padding-bottom: 48px;
+
+    @include breakpoint($desktop) {
+      padding-bottom: 60px;
+    }
+}
+
+.cultureSwiper{
+  .swiper-button-prev,
+  .swiper-button-next {
+    position: absolute;
+    bottom: 10px;       /* stick to bottom */
+    left: 10px;         /* align to left */
+  }
+
+  /* Space them apart */
+  .swiper-button-next {
+    left: 60px; /* pushes next button to the right of prev */
+  }
+
+  .btnSwiper{
+    position: absolute;
+    bottom:28px;
+  }
+
+  .cul-info{
+    background-color: site-color('grey');
+
+    p{
+        padding: 15px;
+    }
+
+      .imgbox {
+        flex: 0 0 50%; // fixed % width, fills height
+        position: relative;
+
+        img {
+           width: 100%;
+           height: 100%;
+           object-fit: cover;
+        }
+      }
+  }
+
+  @include breakpoint($desktop) {
+
+    .cul-info{
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+
+      p{
+        padding: 15px;
+      }
+    }
+  }
+} //.cultureSwiper

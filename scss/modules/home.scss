@@ -1,0 +1,306 @@
+/* Hero Section */
+.home{
+  .hero {
+    position: relative;
+
+    .hero-slide {
+      &-1 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center; 
+        background: url("https://images.unsplash.com/photo-1556740772-1a741367b93e?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+      
+          // overlay
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            //background: rgba(#000, 0.5);
+            z-index: 1;
+             background: linear-gradient(
+            to bottom,
+            rgba(26, 42, 76, 1),   /* top */
+            rgba(26, 42, 76, 0)      /* bottom */
+            );
+          }
+      
+      }
+
+      &-2{
+        background: url("https://plus.unsplash.com/premium_photo-1661758211006-d41106e4be4d?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+        
+          // overlay
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            //background: rgba(#000, 0.5);
+            z-index: 1;
+             background: linear-gradient(
+            to bottom,
+            rgba(26, 42, 76, 1),   /* top */
+            rgba(26, 42, 76, 0)      /* bottom */
+            );
+          }
+      }
+
+      &-3{
+        background: url("https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+      
+        // overlay
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          //background: rgba(#000, 0.5);
+          z-index: 1;
+           background: linear-gradient(
+          to bottom,
+          rgba(26, 42, 76, 1),   /* top */
+          rgba(26, 42, 76, 0)      /* bottom */
+          );
+        }
+      }
+    }
+
+    .hero_content {
+        position: relative;
+        z-index:1;
+
+        h1 {
+          font-size: 48px;
+          margin-bottom: 15px;
+        }
+        p {
+          font-size: 18px;
+        }
+    }
+
+    .swiper-button-next, .swiper-button-prev {
+      display: none;
+    }
+
+    .swiper-pagination-horizontal {
+      bottom: 80px !important;
+    }
+
+    .swiper-pagination-bullet {
+      background: site-color('primary');
+    }
+  } // hero
+} // home
+
+// Hm_Company
+.hmcom {
+    .imgbox {
+      flex: 0 0 100%; // fixed % width, fills height
+      position: relative;
+
+      img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         clip-path: polygon(80% 0%, 100% 50%, 80% 100%, 0% 100%, 20% 50%, 0% 0%);
+         object-position: center center;
+      }
+    }
+
+    @include breakpoint($tabletsm) {
+      .imgbox {
+        flex: 0 0 100%; // fixed % width, fills height
+      }
+    } //bp tabletsm
+
+    @include breakpoint($desktop) {
+       display: flex;
+       align-items: stretch;
+       justify-content: space-between;
+       gap: 2rem;
+
+        &-info {
+          width: 40%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+
+        .imgbox {
+          flex: 0 0 50%; // fixed % width, fills height
+        }
+    } //bp desk
+} // homcom
+
+// Hm_Testimonial
+
+
+
+// Hm_News
+.hm_news {
+  color: site-color('subprime');
+  gap: 10px;
+
+  &-tessbox {
+    @include breakpoint($tabletsm) {
+      flex: 1 1 calc(50% - 1.5rem); // 2 per row
+    } //bp tabletsm
+  } // tessbox
+
+  h5 {
+    font-weight: weight('bold');
+    margin:5px 0;
+    text-align:right;
+
+    &.col-right {
+      display: flex;
+      flex: 1 0 50%;
+    }
+  }
+
+  &-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+} // hm_news
+
+.date {
+  font-size: 1.438em;
+  width: 40%;
+} // date
+
+.cat {
+  width: 60%;
+
+   @include breakpoint($desktop) {
+     text-align: right;
+    }
+} // cat
+
+//hm_service
+.hm_service {
+   /* Adjust .swiper-container width if necessary to account for arrow placement */
+   &-container {
+      width: calc(100% - 100px); /* Example: If arrows are 50px on each side */
+      margin: 0 auto; /* Center the container if width is reduced */
+      padding: 0px 18px;
+
+      .swiper-wrapper{
+         overflow: visible;
+         padding-top: 40px;
+      }  
+   }
+
+   .swiper-button-prev,
+    .swiper-button-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10; /* Ensure arrows are above slides */
+   }
+
+   &-card{
+      padding: 20px 10px;
+      display: flex !important;
+      flex-direction: column !important;
+      //justify-content: space-between !important; /* pushes image to bottom */
+      height: auto !important;
+
+      img {
+         width: 85px;
+         object-fit: contain;
+      }
+
+      h5{
+        color: site-color('subprime');
+      }
+      p{
+        color: site-color('text');
+      }
+    } // &-card
+
+  .nxtbtn, .prevbtn{
+    background-color: #ffffff;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60px;
+    z-index: 2;
+  }
+
+  .prevbtn{
+         left: 0;
+  }
+} //.hm_service
+
+//hm_testimonial
+.hm_testimonial {
+   /* Adjust .swiper-container width if necessary to account for arrow placement */
+   &-container {
+      width: calc(100% - 100px); /* Example: If arrows are 50px on each side */
+      margin: 0 auto; /* Center the container if width is reduced */
+      padding: 0px 18px;
+
+      .swiper-wrapper{
+         overflow: visible;
+         padding-top: 40px;
+      }
+  
+   }
+
+   .swiper-button-prev,
+    .swiper-button-next {
+      position: absolute;
+      top: 60%;
+      transform: translateY(-50%);
+      z-index: 10; /* Ensure arrows are above slides */
+   }
+
+   &-card{
+      border: 1px solid #b59b63;
+      padding: 20px 10px;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important; /* pushes image to bottom */
+      height: auto !important;
+
+       &::before {
+         content: "";
+         display: inline-block;
+         width: 90px; 
+         height: 90px;
+         background: url("../images/quote_open.svg") no-repeat center/contain;
+         position: relative;
+         top: -60px;
+         left: 0;
+       }
+
+      .client-quote {
+         flex-grow: 1; 
+         position: relative;
+         top: -30px;
+      }
+
+      img {
+         height: 50px;
+         object-fit: contain;
+         margin: 0 auto;
+      }
+    } // &-card
+
+  .nxtbtn, .prevbtn{
+    background-color: #f4f4f6;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60px;
+    z-index: 2;
+  }
+
+  .prevbtn{
+         left: 0;
+  }
+} //.hm_testimonial

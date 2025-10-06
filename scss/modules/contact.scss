@@ -1,0 +1,133 @@
+// Hero Image
+.cont-bnr {
+  .hero-slide {
+    background: url("https://plus.unsplash.com/premium_photo-1661542867896-54694497f5cd?q=80&w=2554&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+  }
+}
+
+// Location Section
+.location-section {
+  background: site-color('subprime');
+  //padding: 40px;
+
+  .location-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 100px; // space before map
+
+    .card {
+      background: site-color('day');
+      overflow: hidden;
+      //max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      color: site-color('text');
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 30px 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+
+        .countryname {
+          margin-bottom: 20px;
+          text-transform: uppercase;
+          font-weight: weight('bold');
+          color: site-color('primary');
+          font-size: 1rem;
+        }
+
+        p {
+          font-size: 1.125 rem;
+        }
+      }
+    }
+
+    @include breakpoint($desktop) {
+      .card {
+         flex: 1 1 0;
+
+         .imgbox {
+           height: 340px;
+         }
+      }
+
+    }
+
+    @include breakpoint($common) {
+      .card {
+         flex-direction: row;
+         align-items: stretch;
+
+          .card-content {
+            width: 70%;
+            padding: 50px 20px;
+          }
+
+          .imgbox {
+           height: auto;
+          }   
+      }
+
+    }
+  }
+
+  .map-content {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+
+
+    div {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+
+      &.active{
+         opacity: 1;
+        transform: translateY(0);
+        position: relative;
+      }
+    }
+
+  } // location-map
+} // location-section
+
+// Contact Section
+.contact-section {
+  background: site-color('grey');
+  display: flex;
+  justify-content: center;
+
+  // Form
+  .form-wrap {
+    max-width: 600px;
+      .form-row{
+          @include breakpoint($common) {
+            flex-direction: column;
+             gap: 15px;
+          }
+      } // form-row
+  } // form-wrap
+
+  .submit {
+    display: flex;
+    justify-content: center;
+    margin-top:30px;
+  }
+} // contact-section

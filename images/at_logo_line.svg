@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Logo" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 430 430">
+  <!-- Generator: Adobe Illustrator 29.6.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 9)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #1a2a4c;
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st1 {
+        fill: none;
+        stroke-width: 3px;
+      }
+
+      .st1 {
+        stroke: #b69c63;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+  <polyline class="st1" points="423.25 215 348.97 20.92 7.43 20.92 81.71 215"/>
+  <polyline class="st0" points="423.25 215 348.97 409.08 7.43 409.08 81.71 215"/>
+</svg>

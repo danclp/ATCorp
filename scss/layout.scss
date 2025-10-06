@@ -1,0 +1,690 @@
+// Section
+section {
+	padding-top: 50px;
+	padding-bottom: 50px;
+	width: 100%;
+
+  &.nb {
+    background: site-color('subprime');
+  }
+
+  &.grey {
+    background: site-color('grey');
+  }
+
+  &.p0 {
+    padding:0;
+  }
+
+  &.ptop0 {
+    padding-top: 0;
+  }
+
+  &.ptop200{
+    padding-top:200px;
+  }
+
+  @include breakpoint($desktop) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+} // section
+
+// Color
+.bg {
+
+  &-grey {
+     background: site-color('grey');
+  }
+
+  &-nb {
+    background: site-color('subprime');
+  }
+} // color
+
+// Padding
+.p {
+
+  &_f20 {
+    padding:20px;
+  }
+
+  //&_rgt10{
+    //padding-right:10px;
+  //}
+
+  &_50 {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  &_20 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  &_btm20{
+    padding-bottom: 20px;
+  }
+
+  @include breakpoint($desktop) {
+    &_80{
+      padding-right:80px;
+    }
+    &_0{
+        padding:0;
+    }
+  }
+} // padding
+
+// Margin
+.m {
+  &_top50 {
+    margin-top:50px;
+  }
+
+  &_btm20 {
+    margin-bottom:20px;
+  }
+} // margin
+
+// Flexbox
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+
+  &_col-right, &_site-left {
+      width: 100%;
+  }
+
+  @include breakpoint($desktop) {
+    flex-wrap: inherit;
+    gap: 20px;
+
+    &_site-left{
+      flex: 0 0 40%;
+    }
+
+    &_col-right {
+      flex:1;
+      width: 55%;
+    }
+
+    &.aln-center {
+      justify-content: center;
+    }
+
+    &.aln-space {
+      justify-content: space-around;
+    }
+
+    &.aln-right {
+      justify-content: flex-end;
+    }
+
+    &.aln-top {
+      align-items: flex-start;
+    }
+
+    &.aln-middle {
+      align-items: center;
+    }
+  } 
+
+  @include breakpoint($common) {
+    gap: 70px;
+    align-items: center;
+
+    &_site-left{
+      flex: 0 0 35%;
+    }
+    
+  }
+} // flex
+
+// Gap
+.gap {
+  &_20 {
+    gap: 20px;
+  }
+  @include breakpoint($tabletsm) {
+
+    &_50 {
+      gap: 50px;
+    }
+  }  
+} // gap
+
+// Flex Column
+.col-5 {
+  flex-basis: 50%;
+}
+
+.col-8 {
+
+  @include breakpoint($desktop) {
+    max-width: 80%;
+  }
+}
+
+// Icon
+.icon { 
+    border-bottom: none;
+    position: relative;
+
+    > .label {
+      display: none;
+    }
+
+    &:before {
+      line-height: solid;
+    }
+
+    &.solid {
+      &:before {
+        font-weight: 900;
+      }
+    }
+
+    &.brands {
+      &:before {
+        font-family: 'Font Awesome 5 Brands';
+      }
+    }
+
+
+    &.alt {
+      display: inline-block;
+      border: solid 1px;
+      border-radius: 100%;
+
+      &:before {
+        display: block;
+        font-size: 1em;
+        width: 2em;
+        height: 2em;
+        text-align: center;
+        line-height: 2em;
+      }
+
+      &:hover {
+        background-color: site-color('primary');
+      }
+
+      @include breakpoint($desktop) {
+        &:before {
+          font-size: 1.3em;
+        }
+      } // bp desk
+    }
+} // icon
+
+// Icons
+.icons {
+    cursor: default;
+    flex-direction: column;
+    
+    &-cu{
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+     &-wa{
+        a{
+          margin:2px;
+        }
+      }
+
+    @include breakpoint($desktop) {
+      flex-direction: row;
+
+      &-wa{
+        margin-right: 25px;
+
+      }
+    }   
+} // icons
+
+// Back to top
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: $backtotop-size;
+    height: $backtotop-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: $backtotop-bg;
+    //color: $backtotop-color;
+    font-size: 1.2rem; // works for font awesome or text arrow
+    cursor: pointer;
+    box-shadow: $backtotop-shadow;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+    z-index: 1;
+
+    &:hover {
+      background: $backtotop-hover-bg;
+      transform: translateY(-3px);
+    }
+
+    &.show {
+      opacity: 1;
+      visibility: visible;
+    }
+} // back to top
+
+// Footer
+.footer {
+    background-color: site-color('subprime');
+    padding: 20px 0;
+    color: site-color('day');
+
+    &_info{
+      text-align:center;
+      font-size: 14px;
+    }
+
+    .social_media {
+        margin-top: 15px;
+
+        &-info{
+           margin-top: 10px;
+
+          a{
+            margin:2px;
+          }
+        }
+    }
+
+    @include breakpoint($desktop) {
+      &_info{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align:center;
+      }
+      .social_media {
+        margin-top: 0;
+
+        &-info{
+           margin-top: 0px;
+        }
+      }
+    }
+} // footer
+
+
+// Curve bar
+
+.curve-wht {
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  width: 100%;
+  height: 40px;
+  position: relative;
+  top: -30px;
+  background-color: site-color('day');
+  z-index: 1;
+
+  @include breakpoint($desktop) {
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    height: 80px;
+    top: -50px;
+  }
+
+}
+
+.curve-nb {
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  width: 100%;
+  height: 40px;
+  position: relative;
+  top: -30px;
+  background-color: site-color('subprime');
+  z-index: 1;
+
+  @include breakpoint($desktop) {
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    height: 80px;
+    top: -50px;
+  }
+}
+
+// e o curve
+
+// Heading
+.heading {
+    &-title {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 15px;
+      letter-spacing: 5px;
+      font-weight:700;
+      text-transform: uppercase;
+      color: site-color('primary');
+
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 1em; // adjust size
+        height: 1em;
+        margin-left: 0.5em;
+        background: url("../images/at_logo.svg") no-repeat center/contain;
+        position: relative;
+        top: -12px;
+      }
+    }
+} // heading
+
+// Hero Banner
+.hero {
+    position: relative;
+
+    .hero-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      // overlay
+      &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          //background: rgba(#000, 0.5);
+          z-index: 1;
+          background: linear-gradient(
+          to right,
+          rgba(26, 42, 76, 1),   /* top */
+          rgba(26, 42, 76, 0)      /* bottom */
+          );
+      }
+
+    }
+} // hero
+
+// Hero Heading Content
+.hero_content {
+    padding-top: 250px;
+    padding-bottom: 130px;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    &-info {
+      text-align: center;
+
+      @include breakpoint($tabletsm) {
+        width: 80%;
+      }
+
+      @include breakpoint($desktop) {
+         width: 55%;
+         text-align: left;
+      }
+    }
+
+    &-fit {
+      letter-spacing: 5px;
+      font-weight:700;
+      text-transform: uppercase;
+      color: site-color('primary');
+      @include fluid-type(340px, 1920px, 20px, 23px);
+        
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 1em; // adjust size
+        height: 1em;
+        margin-left: 0.5em;
+        background: url("../images/at_logo.svg") no-repeat center/contain;
+        position: relative;
+        top: -5px;
+      }
+    }
+
+    &-text  {
+      color: site-color('day');
+
+      h2 { 
+        @include fluid-type(340px, 1920px, 40px, 50px);
+      }
+
+      p {
+        @include fluid-type(340px, 1920px, 16px, 18px);
+        letter-spacing: 0;
+        line-height: 22px;
+      }
+    }
+
+  @include breakpoint($desktop) {
+    justify-content: flex-start;
+  }
+
+} // .hero_content
+
+// Form
+.form-wrap {
+    width: 100%;
+    //max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      justify-content: space-around;
+      flex-direction: column;
+
+      &.full {
+        flex-direction: column;
+      }
+
+      .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+
+        label {
+          margin: 15px 0 5px;
+          font-size: 16px;
+          font-weight: 400;
+          color: site-color('subprime');
+        }
+       
+        input,
+        select,
+        textarea {
+          width: 100%;
+          padding: 12px;
+          border: none;
+          background: site-color('day');
+          color: site-color('text');
+          font-size: 1rem;
+
+          &:focus {
+            outline: 2px solid #d2b47c;
+          }
+        }
+
+        select {
+          appearance: none;
+          background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231c2340' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+          background-size: 14px;
+        }
+
+        textarea {
+          resize: none;
+        }
+      } // form-group
+
+      &.checkbox {
+        label {
+          font-size: 12px;
+          font-weight: 400;
+          color: site-color('text');
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+
+          input {
+            margin-top: 2px;
+            width: 15px;
+          }
+        }
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      .button{
+        margin-top: 30px;
+      }
+    } // form-row;
+    
+    @include breakpoint($common) {
+      .submit{
+        width: 25%;
+        margin: 0 auto;
+      }
+    }
+  
+  } // form-wrap
+
+// Button
+.button {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    border-style: solid;
+    border-color: site-color('primary');
+    color: site-color('primary');
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.3s ease;
+    text-transform: uppercase;
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    background: transparent;
+
+      &:hover {
+        background: site-color('primary'); // hover opacity
+        color: site-color('day');
+      }
+
+    &-sp {
+      text-transform: none;
+      color: site-color('day');
+      font-weight: 400;
+    }
+
+    &-wht{
+        border-color: site-color('day');
+        color: site-color('day');
+
+        &:hover {
+            background: site-color('subprime'); // hover opacity
+            color: site-color('day');
+            border-color: site-color('subprime');
+        }
+    } //.wht
+} // button
+
+// accordion
+.accordion {
+  //max-width: 600px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-bottom: 30px;
+
+  .accordion-item {
+    border-bottom: 1px solid #b79d62;
+
+    &-bbtm-0{
+      border-bottom:0;
+    }
+
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      padding: 15px 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: site-color('subprime');
+
+      .icon {
+        transition: transform 0.3s ease;
+      }
+
+      &.active {
+        //background: #f1f1f1;
+
+        .icon {
+          transform: rotate(45deg); // changes + into ×
+        }
+      }
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.1s ease;
+      padding: 0 15px;
+
+      p {
+        //margin: 15px 0;
+      }
+    }
+
+    &.open .accordion-content {
+      max-height: 100%; // adjust if you want taller sections
+      padding: 0 15px 0 0;
+    }
+  } // accordion-item
+} // accordion
+
+
+//Swiper button
+.swiper{ 
+  .swiper-button-prev{
+      width: 45px;
+      height: 45px;
+      color: transparent;
+      background: url("../images/arrow_lft_gold.svg") center/cover no-repeat;
+  }
+
+  .swiper-button-next{
+      width: 45px;
+      height: 45px;
+      color: transparent;
+      background: url("../images/arrow_rgt_gold.svg") center/cover no-repeat;
+  }
+
+  &-pagination {
+    &-bullet {
+      &-active {
+        background-color: site-color('subprime');
+      } // -active
+    } // -bullet
+  } // -pagination
+} // swiper

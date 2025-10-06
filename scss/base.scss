@@ -1,0 +1,133 @@
+* {
+	box-sizing: border-box;
+
+	&:before, &:after {
+		box-sizing      	: border-box;
+	} // :before, :after
+} // *
+
+body {
+	background          : site-color('day');
+	color               : site-color('text');
+	font                : $mainFont;
+	letter-spacing      : 1px;
+} //body
+
+// The defined function part has been put to functions.scss
+#{headings()} {
+	font 				        : $mainFont;
+	line-height 				: 1.15;
+	margin 						: 1rem 0 1rem;
+} //headings
+
+h1 {
+	margin-top 					: 0;
+	font-size 					: 4.209em; //67px
+} // h1
+
+h2 {
+	font-size 					: 3.125em; //50px
+} // h2
+
+h3 {
+	font-size 					: 2.813em; //45px
+} // h3
+
+h4 {
+	font-size 					: 1.438em; //23px
+} // h4
+
+h5 {
+	font-size 					: 1.125em; //18px
+} // h5
+
+h6 {
+	font-size 					: 1em; //16px
+} // h6
+
+h1, h2, h3, h4, h5, h6, p, span, div {
+
+	&.wht {
+		color: site-color('day');
+	}
+
+	&.nb {
+		color: site-color('subprime');
+	}
+
+	&.au {
+		color: site-color('primary');
+	}
+}
+
+p {
+	//margin              		: 0 0 1.25em;
+	//@include fluid-type(340px, 1920px, 14px, 16px);
+	font-size: 1rem;
+} //p
+
+small, .text_small {
+	font-size 					: 0.75em;
+}
+
+a {
+	color 		       	: site-color('day');
+	display             : inline-block;
+	text-decoration     : none;
+} // a
+
+ul {
+	list-style          : none;
+	margin 			    		: 0;
+	padding 		    		: 0;
+} // ul
+
+img {
+	display             : block;
+	max-width           : 100%;
+} // img
+
+figure {
+	margin              : 0;
+	padding             : 0;
+} // figure
+
+// Clearfix
+.clearfix {
+	&:after {
+		content         	: '';
+		display         	: table;
+		clear           	: both;
+	} // :after
+} // .clearfix
+
+.wrap {
+	padding-left    		: 25px;
+	padding-right   		: 25px;
+
+	&-mlr{
+		margin-left    		: 25px;
+		margin-right   		: 25px;
+	}
+} // .wrap
+
+.outer_wrap {
+	transition      	: all 0.35s ease-in-out;
+	margin              : 0 auto;
+	
+	@include breakpoint($tablet) {
+		max-width   			: 750px;
+	} // bp($tablet)
+	
+	@include breakpoint($desktop) {
+		max-width   			: 970px;
+	} // bp($desktop)
+	
+	@include breakpoint($common) {
+		max-width   			: 1400px;
+	} // bp($common)
+	
+	@include breakpoint($widescn) {
+		max-width   			: 1700px;
+	} // bp($wide)
+} // .outer_wrap

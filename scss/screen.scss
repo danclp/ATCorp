@@ -1,0 +1,19 @@
+@import "../node_modules/normalize.css/normalize";
+@import "fontawesome-all.min.css";
+
+// Core Partial
+@import "variables";
+@import "functions";
+@import "mixins";
+@import "base";
+@import "layout";
+
+// Modules
+@import "modules/nav";
+@import "modules/home";
+@import "modules/about";
+@import "modules/services";
+@import "modules/careers";
+@import "modules/insights";
+@import "modules/contact";
+

@@ -1,0 +1,128 @@
+// Hero Image
+.news-bnr{
+  .hero-slide {
+    background: url("https://images.unsplash.com/photo-1756662299763-f6fc25875e84?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+  }
+}
+
+// post grid
+.post-grid {
+  display: grid;
+  position: relative;
+  color: site-color('subprime');
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .post-content {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+
+      .category {
+        font-size: 18px;
+        font-weight: weight('bold');
+        margin-bottom: 10px;
+      }
+
+      .title {
+        @include fluid-type(340px, 1920px, 30px, 40px);
+        font-weight: weight('regular');
+        margin-bottom: 20px;
+       line-height: 40px;
+      }
+
+      .post-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+
+        .date {
+          @include fluid-type(340px, 1920px, 30px, 45px);
+          font-weight: weight('regular');
+          line-height: 35px;
+
+          span {
+            display: block;
+            @include fluid-type(340px, 1920px, 15px, 20px);
+          }
+        } // date
+      } // post-footer
+    } // post-content
+  } // post-card
+
+
+  
+  @include breakpoint($tabletsm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  @include breakpoint($common) {
+    //grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, 1fr); // 3 per row
+    gap: 40px;
+
+    .post-card {
+      padding-right: 40px;
+      border-right: 1px solid #b79d63; // gold line
+
+      // Remove line on last card in each row
+      &:nth-child(3n) {
+        border-right: none;
+        padding-right:0;
+      }
+    } // post card
+  } // bp common
+} // post-grid
+
+
+// Post Page
+.post-page {
+  max-width: 980px;
+  margin: 0 auto;
+
+  // Header
+  .post-header {
+    color: site-color('subprime');
+
+    .category {
+      font-weight: weight('bold');
+      
+      @include fluid-type(340px, 1920px, 20px, 25px);
+      }
+
+      .date {
+        @include fluid-type(340px, 1920px, 32px, 45px);
+
+        .year {
+          @include fluid-type(340px, 1920px, 20px, 25px);
+          font-weight: weight('light');
+        }
+      }
+  } // post-header
+
+  // Hero
+  .post-hero {
+    position: relative;
+    margin: 2rem 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  } // post-hero
+} // post-page
